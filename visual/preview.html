@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Theme preview</title>
+    <script>
+      // ?theme=<file name without .css>&scheme=dark|light. Compiled CSS comes from .out/ (see visual/README in tokens/README.md).
+      var params = new URLSearchParams(location.search);
+      var theme = params.get("theme") || "gambasoft-house";
+      var scheme = params.get("scheme") || "dark";
+      var link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = "./.out/" + theme + ".css";
+      document.head.appendChild(link);
+      // Dark-default themes switch to light with .light; light-default themes switch to dark with .dark. Both classes are harmless on the other kind.
+      document.documentElement.classList.add(scheme === "light" ? "light" : "dark");
+    </script>
+  </head>
+  <body class="bg-surface text-body font-body">
+    <main class="mx-auto max-w-5xl space-y-10 px-4 py-8 sm:px-8">
+      <header class="space-y-2">
+        <h1 class="text-3xl font-semibold text-heading sm:text-5xl">Theme preview</h1>
+        <p class="text-body-subtle">Every block below uses token classes only.</p>
+      </header>
+
+      <section aria-label="Schema roles" class="space-y-3">
+        <h2 class="text-xl font-semibold text-heading">Schema roles</h2>
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <p data-pair="ink on surface" data-min="4.5" class="rounded-card border border-default bg-surface p-3 text-sm text-ink">ink on surface</p>
+          <p data-pair="ink-muted on surface" data-min="4.5" class="rounded-card border border-default bg-surface p-3 text-sm text-ink-muted">ink-muted on surface</p>
+          <p data-pair="ink on surface-alt" data-min="4.5" class="rounded-card border border-default bg-surface-alt p-3 text-sm text-ink">ink on surface-alt</p>
+          <p data-pair="ink-inverse on surface-inverse" data-min="4.5" class="rounded-card bg-surface-inverse p-3 text-sm text-ink-inverse">ink-inverse on surface-inverse</p>
+          <p data-pair="accent-ink on accent" data-min="4.5" class="rounded-control bg-accent p-3 text-sm font-semibold text-accent-ink">accent-ink on accent</p>
+          <p data-pair="accent on surface (UI)" data-min="3" class="rounded-control border-2 border-accent bg-surface p-3 text-sm font-semibold text-accent">accent on surface</p>
+          <p class="rounded-pill border border-line-strong bg-surface p-3 text-center text-sm text-ink">line-strong</p>
+          <p class="rounded-card border border-line bg-surface-alt p-3 text-sm text-ink-muted shadow-card">card shadow</p>
+        </div>
+      </section>
+
+      <section aria-label="Primary scale" class="space-y-3">
+        <h2 class="text-xl font-semibold text-heading">Primary scale</h2>
+        <div class="grid grid-cols-6 gap-2 sm:grid-cols-11">
+          <div class="h-12 rounded-control bg-primary-50"></div>
+          <div class="h-12 rounded-control bg-primary-100"></div>
+          <div class="h-12 rounded-control bg-primary-200"></div>
+          <div class="h-12 rounded-control bg-primary-300"></div>
+          <div class="h-12 rounded-control bg-primary-400"></div>
+          <div class="h-12 rounded-control bg-primary-500"></div>
+          <div class="h-12 rounded-control bg-primary-600"></div>
+          <div class="h-12 rounded-control bg-primary-700"></div>
+          <div class="h-12 rounded-control bg-primary-800"></div>
+          <div class="h-12 rounded-control bg-primary-900"></div>
+          <div class="h-12 rounded-control bg-primary-950"></div>
+        </div>
+      </section>
+
+      <section aria-label="Type" class="space-y-2">
+        <h2 class="text-xl font-semibold text-heading">Type</h2>
+        <p class="text-4xl font-semibold text-heading">Display heading</p>
+        <p class="text-2xl font-semibold text-heading">Section heading</p>
+        <p data-pair="body on neutral-primary" data-min="4.5" class="max-w-prose bg-neutral-primary text-base text-body">Body copy sits at a comfortable measure. <a class="text-fg-brand underline" href="#" data-pair="fg-brand on neutral-primary" data-min="4.5">A link in brand colour</a> and <span class="text-body-subtle" data-pair="body-subtle on neutral-primary" data-min="4.5">subtle supporting text</span>.</p>
+        <p class="font-mono text-sm text-body">mono: const accent = "#1D9E75";</p>
+      </section>
+
+      <section aria-label="Buttons" class="space-y-3">
+        <h2 class="text-xl font-semibold text-heading">Buttons</h2>
+        <div class="flex flex-wrap gap-3">
+          <button data-pair="white on brand" data-min="4.5" type="button" class="rounded-base border border-transparent bg-brand px-4 py-2.5 text-sm font-medium leading-5 text-white shadow-xs hover:bg-brand-strong">Primary</button>
+          <button data-pair="white on brand-strong" data-min="4.5" type="button" class="rounded-base border border-transparent bg-brand-strong px-4 py-2.5 text-sm font-medium leading-5 text-white shadow-xs">Primary hover</button>
+          <button data-pair="white on dark" data-min="4.5" type="button" class="rounded-base border border-transparent bg-dark px-4 py-2.5 text-sm font-medium leading-5 text-white shadow-xs">Dark</button>
+          <button type="button" class="rounded-base border border-default-medium bg-neutral-secondary-medium px-4 py-2.5 text-sm font-medium leading-5 text-heading shadow-xs">Secondary</button>
+          <button type="button" disabled class="cursor-not-allowed rounded-base bg-disabled px-4 py-2.5 text-sm font-medium leading-5 text-fg-disabled">Disabled</button>
+        </div>
+      </section>
+
+      <section aria-label="Status" class="space-y-3">
+        <h2 class="text-xl font-semibold text-heading">Status</h2>
+        <div class="flex flex-wrap gap-2">
+          <span data-pair="white on brand badge" data-min="4.5" class="rounded-sm bg-brand px-2 py-0.5 text-xs font-medium text-white">Brand</span>
+          <span data-pair="white on success" data-min="4.5" class="rounded-sm bg-success px-2 py-0.5 text-xs font-medium text-white">Success</span>
+          <span data-pair="white on warning" data-min="4.5" class="rounded-sm bg-warning px-2 py-0.5 text-xs font-medium text-white">Warning</span>
+          <span data-pair="white on danger" data-min="4.5" class="rounded-sm bg-danger px-2 py-0.5 text-xs font-medium text-white">Danger</span>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-3">
+          <div data-pair="fg-success on success-soft" data-min="4.5" class="rounded-base border border-success-subtle bg-success-soft p-4 text-sm text-fg-success">Saved. Your changes are live.</div>
+          <div data-pair="fg-warning on warning-soft" data-min="4.5" class="rounded-base border border-warning-subtle bg-warning-soft p-4 text-sm text-fg-warning">Renewal due in 7 days.</div>
+          <div data-pair="fg-danger on danger-soft" data-min="4.5" class="rounded-base border border-danger-subtle bg-danger-soft p-4 text-sm text-fg-danger">Payment failed. Try again.</div>
+        </div>
+        <div class="flex flex-wrap gap-4 bg-neutral-primary p-3 text-sm">
+          <span data-pair="fg-success on neutral-primary" data-min="4.5" class="text-fg-success">fg-success</span>
+          <span data-pair="fg-warning on neutral-primary" data-min="4.5" class="text-fg-warning">fg-warning</span>
+          <span data-pair="fg-danger on neutral-primary" data-min="4.5" class="text-fg-danger">fg-danger</span>
+        </div>
+      </section>
+
+      <section aria-label="Form" class="space-y-3">
+        <h2 class="text-xl font-semibold text-heading">Form</h2>
+        <div class="grid max-w-xl gap-4">
+          <div>
+            <label for="email" class="mb-2 block text-sm font-medium text-heading">Email</label>
+            <input id="email" type="email" placeholder="name@company.com" class="block w-full rounded-base border border-default-strong bg-neutral-secondary-medium px-3 py-2.5 text-sm text-heading placeholder:text-body-subtle" />
+          </div>
+          <label class="flex items-center gap-2 text-sm text-body">
+            <input type="checkbox" checked class="size-4 rounded-xs border-default-strong accent-brand" />
+            Send me release notes
+          </label>
+        </div>
+      </section>
+
+      <section aria-label="Card and table" class="grid gap-6 sm:grid-cols-2">
+        <article class="space-y-2 rounded-card border border-default bg-neutral-secondary-soft p-5 shadow-card">
+          <h3 class="text-lg font-semibold text-heading">Card title</h3>
+          <p data-pair="body on neutral-secondary" data-min="4.5" class="text-sm text-body">Cards use a hairline border and a quiet ring, not a drop shadow.</p>
+          <a href="#" class="inline-block text-sm font-medium text-fg-brand underline">Read more</a>
+        </article>
+        <div class="overflow-hidden rounded-base border border-default">
+          <table class="w-full text-left text-sm text-body">
+            <thead class="bg-neutral-secondary-medium text-xs uppercase text-heading">
+              <tr><th class="px-4 py-3">Project</th><th class="px-4 py-3">State</th></tr>
+            </thead>
+            <tbody>
+              <tr class="border-t border-default bg-neutral-primary"><td class="px-4 py-3">Site rebuild</td><td class="px-4 py-3 text-fg-success">Live</td></tr>
+              <tr class="border-t border-default bg-neutral-primary"><td class="px-4 py-3">Billing</td><td class="px-4 py-3 text-fg-warning">In review</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

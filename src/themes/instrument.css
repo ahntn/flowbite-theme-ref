@@ -1,0 +1,300 @@
+/*
+  Theme: instrument (direction: skills/gambasoft-design/directions/instrument.md), first used by apps/trowel.
+  Dark default; light via class="light" on <html>. Warm monochrome: the accent is the inverse of the surface (ivory on
+  charcoal, charcoal on paper). Colour appears only as state (success, warning, danger).
+  For Tailwind 4.3, flowbite 4.0.2, flowbite-svelte 1.33. Import after flowbite/src/themes/default (see tokens/README.md).
+  Sets every colour token Flowbite 4 reads, so no default blue is left.
+
+  Contrast (WCAG 2.x; AA = 4.5:1 text, 3:1 large text and UI). Full pair list is asserted by `pnpm design:visual`.
+                                dark      light
+    ink / surface               15.83     15.99
+    ink / surface-alt           14.74     14.62
+    ink-muted / surface          6.99      6.84
+    ink-muted / surface-alt      6.50      6.26
+    ink-muted / surface-raised   5.94      5.69
+    ink-inverse / surface-inv   15.83     15.83
+    accent-ink / accent         16.14     15.32
+    accent / surface (UI)       16.14     15.99
+    white / brand #6b665c        5.71 (both schemes)
+    fg-success / surface        10.06      4.77
+    fg-danger / surface          6.56      5.29
+    fg-warning / surface        10.63      5.16
+    default-strong / surface-alt 4.78      3.28 (light, against surface)
+
+  Notes:
+    - Page = surface, cards and section alternates = surface-alt, tracks, active tabs and badges = surface-raised
+      (an addition to the schema). Hierarchy comes from these steps plus 1px borders, never shadows.
+    - --color-line is a divider, about 1.5:1 on surface-alt. It never carries meaning alone; form controls use default-strong.
+    - The accent is NOT --color-brand. The primary button is accent fill with accent-ink text. --color-brand and the
+      primary-* scale are a warm neutral ramp that keeps Flowbite's own white-text components legible (white on brand 5.71:1)
+      and never blue. flowbite-svelte `color="primary"` buttons therefore render grey with white text until the app wraps
+      Button with `bg-accent text-accent-ink`.
+    - Accent differs per scheme (ivory in dark, charcoal in light); ink and surface swap roles, hierarchy stays equal.
+    - --color-success/warning/danger are fills (white text); status text is --color-fg-*.
+    - fg-disabled is below AA on purpose.
+    - Fonts are system stacks (SF Pro, SF Mono on macOS). Display and numbers use the mono stack.
+    - Dark values sit on :root and .dark so Flowbite's own .dark block cannot override them.
+*/
+
+/* Dark is the default: dark: variants apply unless the .light class is present. */
+@custom-variant dark (&:where(:not(.light), :not(.light) *));
+
+@theme {
+  /* Primary scale (flowbite-svelte, primary-* classes): warm neutral ramp. 100 is the dark-scheme accent #f1ede4 */
+  --color-primary-50:  #f7f5f0;
+  --color-primary-100: #f1ede4;
+  --color-primary-200: #e0dcd1;
+  --color-primary-300: #c4bfb2;
+  --color-primary-400: #a29d93;
+  --color-primary-500: #857f73;
+  --color-primary-600: #6b665c;
+  --color-primary-700: #57534a;
+  --color-primary-800: #44413a;
+  --color-primary-900: #34322d;
+  --color-primary-950: #1e1d1a;
+
+  /* Accent: inverse of the surface, one per screen region (the primary button, active-tab marker, normal bar fill) */
+  --color-accent:     #f1ede4;
+  --color-accent-ink: #121110;
+
+  /* Surfaces and text, dark values (default scheme) */
+  --color-surface:         #121110;
+  --color-surface-alt:     #1a1918;
+  --color-surface-raised:  #232120;
+  --color-surface-inverse: #edebe6;
+  --color-ink:             #edebe6;
+  --color-ink-muted:       #a29d93;
+  --color-ink-inverse:     #121110;
+  --color-line:            #3a3732;
+  --color-line-strong:     #edebe6;
+
+  /* Type: mono for headings and every number, sans for prose */
+  --font-display: ui-monospace, "SF Mono", Menlo, "Cascadia Mono", monospace;
+  --font-body:    ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:    ui-monospace, "SF Mono", Menlo, "Cascadia Mono", monospace;
+
+  /* Dense app scale: stepped, small display sizes */
+  --text-xs:   0.6875rem;
+  --text-sm:   0.8125rem;
+  --text-base: 0.875rem;
+  --text-lg:   1rem;
+  --text-xl:   1.125rem;
+  --text-2xl:  1.5rem;
+  --text-3xl:  2rem;
+  --text-4xl:  2.5rem;
+  --text-5xl:  3rem;
+  --text-6xl:  4rem;
+
+  /* Shape: near-square, different per role. Pill only for the version badge */
+  --radius-control: 0.125rem;
+  --radius-card:    0.25rem;
+  --radius-pill:    999px;
+
+  /* Depth: none. Borders and surface steps carry hierarchy */
+  --shadow-none:   none;
+  --shadow-card:   none;
+  --shadow-raised: none;
+
+  /* Motion: short and linear, only on state changes */
+  --ease-standard: linear;
+}
+
+/*
+  Flowbite 4 colour tokens, dark values. Declared on :root AND .dark so Flowbite's own .dark block
+  (from flowbite/src/themes/default) cannot win when an app sets class="dark". Later in source order than that import.
+  Status fills (--color-success/warning/danger) carry white text in Flowbite components.
+*/
+:root,
+.dark {
+  color-scheme: dark;
+
+  /* Text */
+  --color-heading:          var(--color-ink);
+  --color-body:             #bdb9ae;
+  --color-body-subtle:      var(--color-ink-muted);
+  --color-fg-brand:         var(--color-primary-200);
+  --color-fg-brand-strong:  var(--color-primary-100);
+  --color-fg-brand-subtle:  var(--color-primary-300);
+  --color-fg-success:       #3dd68c;
+  --color-fg-success-strong: #86efac;
+  --color-fg-danger:        #f2706b;
+  --color-fg-danger-strong: #fca5a5;
+  --color-fg-warning:       #f5b849;
+  --color-fg-warning-subtle: #f59e0b;
+  --color-fg-disabled:      #666159;
+
+  /* Neutral surfaces */
+  --color-neutral-primary-soft:    #161513;
+  --color-neutral-primary:         var(--color-surface);
+  --color-neutral-primary-medium:  var(--color-surface-alt);
+  --color-neutral-primary-strong:  var(--color-surface-raised);
+  --color-neutral-secondary-soft:  var(--color-surface-alt);
+  --color-neutral-secondary:       var(--color-surface-alt);
+  --color-neutral-secondary-medium: var(--color-surface-raised);
+  --color-neutral-secondary-strong: #2a2826;
+  --color-neutral-secondary-strongest: #35322d;
+  --color-neutral-tertiary-soft:   var(--color-surface-raised);
+  --color-neutral-tertiary:        #2a2826;
+  --color-neutral-tertiary-medium: #35322d;
+  --color-neutral-quaternary:      #35322d;
+  --color-neutral-quaternary-medium: #403d37;
+  --color-gray:                    #4a463f;
+  --color-disabled:                #201f1d;
+
+  /* Brand fills: primary-600 takes white text at 5.71:1. Not the accent, see header */
+  --color-brand-softer:  var(--color-primary-950);
+  --color-brand-soft:    var(--color-primary-900);
+  --color-brand:         var(--color-primary-600);
+  --color-brand-medium:  var(--color-primary-800);
+  --color-brand-strong:  var(--color-primary-700);
+  --color-brand-subtle:  var(--color-primary-800);
+  --color-brand-light:   var(--color-primary-500);
+
+  /* Status fills (white text) and tints */
+  --color-success-soft:   #052e16;
+  --color-success:        #15803d;
+  --color-success-medium: #14532d;
+  --color-success-strong: #166534;
+  --color-success-subtle: #14532d;
+  --color-danger-soft:    #2a0a0a;
+  --color-danger:         #b91c1c;
+  --color-danger-medium:  #450a0a;
+  --color-danger-strong:  #991b1b;
+  --color-danger-subtle:  #7f1d1d;
+  --color-warning-soft:   #2a1a05;
+  --color-warning:        #b45309;
+  --color-warning-medium: #78350f;
+  --color-warning-strong: #92400e;
+  --color-warning-subtle: #78350f;
+
+  /* Dark buttons and backdrops */
+  --color-dark-soft:     #2a2826;
+  --color-dark:          var(--color-surface-raised);
+  --color-dark-strong:   #2a2826;
+  --color-dark-subtle:   #2a2826;
+  --color-dark-backdrop: #000000;
+
+  /* Borders */
+  --color-buffer:         var(--color-surface);
+  --color-buffer-medium:  var(--color-surface-alt);
+  --color-buffer-strong:  var(--color-surface-raised);
+  --color-muted:          var(--color-surface-alt);
+  --color-light-subtle:   var(--color-surface-alt);
+  --color-light:          var(--color-surface-raised);
+  --color-light-medium:   #2a2826;
+  --color-default-subtle: var(--color-surface-alt);
+  --color-default:        var(--color-line);
+  --color-default-medium: #4a463f;
+  --color-default-strong: #8a857b;
+
+  --weight-display: 600;
+  --weight-body: 400;
+  --weight-strong: 600;
+
+  --border-width: 1px;
+  --border-width-strong: 2px;
+
+  --space-section: clamp(1.5rem, 3vw, 2.5rem);
+  --space-block: 0.75rem;
+  --density: 0.8; /* app UI, not marketing */
+
+  --duration-fast: 80ms;
+  --duration-base: 120ms;
+
+  --measure: 62ch;
+  --container: 64rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+  }
+}
+
+/* Light scheme (opt-in, class on <html>). Warm paper; ink and surface swap roles, accent becomes charcoal. */
+.light {
+  color-scheme: light;
+
+  --color-accent:          #181716;
+  --color-accent-ink:      #f1ede4;
+
+  --color-surface:         #f4f2ec;
+  --color-surface-alt:     #ebe8e0;
+  --color-surface-raised:  #e1ded5;
+  --color-surface-inverse: #121110;
+  --color-ink:             #181716;
+  --color-ink-muted:       #57534a;
+  --color-ink-inverse:     #edebe6;
+  --color-line:            #d6d2c7;
+  --color-line-strong:     #181716;
+
+  /* Text */
+  --color-body:             #57534a;
+  --color-body-subtle:      #6b665c;
+  --color-fg-brand:         var(--color-primary-700);
+  --color-fg-brand-strong:  var(--color-primary-900);
+  --color-fg-brand-subtle:  var(--color-primary-600);
+  --color-fg-success:       #1d7a4a;
+  --color-fg-success-strong: #14532d;
+  --color-fg-danger:        #b3392f;
+  --color-fg-danger-strong: #7f1d1d;
+  --color-fg-warning:       #8f5a10;
+  --color-fg-warning-subtle: #b45309;
+  --color-fg-disabled:      #9a958a;
+
+  /* Neutral surfaces */
+  --color-neutral-primary-soft:    #f9f8f4;
+  --color-neutral-primary:         var(--color-surface);
+  --color-neutral-primary-medium:  var(--color-surface);
+  --color-neutral-primary-strong:  var(--color-surface);
+  --color-neutral-secondary-soft:  var(--color-surface-alt);
+  --color-neutral-secondary:       var(--color-surface-alt);
+  --color-neutral-secondary-medium: var(--color-surface-alt);
+  --color-neutral-secondary-strong: var(--color-surface-alt);
+  --color-neutral-secondary-strongest: var(--color-surface-alt);
+  --color-neutral-tertiary-soft:   var(--color-surface-raised);
+  --color-neutral-tertiary:        var(--color-surface-raised);
+  --color-neutral-tertiary-medium: var(--color-surface-raised);
+  --color-neutral-quaternary:      #d6d2c7;
+  --color-neutral-quaternary-medium: #d6d2c7;
+  --color-gray:                    #c8c4b8;
+  --color-disabled:                #e1ded5;
+
+  /* Brand tints */
+  --color-brand-softer:  var(--color-primary-50);
+  --color-brand-soft:    var(--color-primary-100);
+  --color-brand-medium:  var(--color-primary-200);
+  --color-brand-subtle:  var(--color-primary-200);
+
+  /* Status tints (fills are shared with dark) */
+  --color-success-soft:   #ecfdf3;
+  --color-success-medium: #d1fae5;
+  --color-success-subtle: #a7f3d0;
+  --color-danger-soft:    #fef2f2;
+  --color-danger-medium:  #fee2e2;
+  --color-danger-subtle:  #fecaca;
+  --color-warning-soft:   #fffbeb;
+  --color-warning-medium: #fef3c7;
+  --color-warning-subtle: #fde68a;
+
+  /* Dark buttons and backdrops */
+  --color-dark-soft:     #2a2826;
+  --color-dark:          #2a2826;
+  --color-dark-strong:   #181716;
+  --color-dark-subtle:   #2a2826;
+  --color-dark-backdrop: #181716;
+
+  /* Borders */
+  --color-buffer:         var(--color-surface);
+  --color-buffer-medium:  var(--color-surface);
+  --color-buffer-strong:  var(--color-surface);
+  --color-muted:          var(--color-surface-alt);
+  --color-light-subtle:   var(--color-surface-raised);
+  --color-light:          var(--color-surface-raised);
+  --color-light-medium:   var(--color-surface-raised);
+  --color-default-subtle: var(--color-surface-raised);
+  --color-default:        var(--color-line);
+  --color-default-medium: #c8c4b8;
+  --color-default-strong: #7a756b;
+}
