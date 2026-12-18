@@ -6,8 +6,8 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const root = resolve(here, "../../../..");
-const themesDir = join(root, "packages/design/tokens/src/themes");
+const root = resolve(here, "..");
+const themesDir = join(root, "src/themes");
 const outDir = join(here, ".out");
 
 export default function globalSetup() {

@@ -1,13 +1,13 @@
 // Drift check: for EVERY theme in src/themes, fails when the installed Flowbite declares a colour token the theme
 // does not set, or when the theme still points at Flowbite's default blue. New themes are picked up automatically.
-// Run from the repo root: node packages/design/tokens/scripts/check-flowbite-coverage.mjs
+// Run from the repo root: node scripts/check-flowbite-coverage.mjs
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const root = resolve(here, "../../../..");
-const themesDir = join(root, "packages/design/tokens/src/themes");
+const root = resolve(here, "..");
+const themesDir = join(root, "src/themes");
 
 // Decorative hues left on Flowbite's own palette on purpose (not brand-coloured)
 const INHERITED = new Set([

@@ -1,0 +1,17 @@
+{
+  "name": "flowbite-theme-ref",
+  "version": "0.0.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tokens:check": "node scripts/check-flowbite-coverage.mjs",
+    "visual": "playwright test -c visual/playwright.config.mjs",
+    "visual:update": "playwright test -c visual/playwright.config.mjs --update-snapshots"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@tailwindcss/cli": "4.3.3",
+    "flowbite": "4.0.2"
+  }
+}
