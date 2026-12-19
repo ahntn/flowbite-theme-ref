@@ -63,3 +63,7 @@ pnpm visual:update   # accept new baselines after an intended change
 - If the drift check fails: read the library's release notes, add the new tokens to `starter.css`, re-measure
   contrast, rerun the visual suite. Decorative hues that should stay on Flowbite's own palette go in `INHERITED`
   in `scripts/check-flowbite-coverage.mjs`.
+
+## License
+
+[GNU AGPLv3](LICENSE).
